@@ -8,13 +8,16 @@
 std::string ContactValidator::name(const std::string& value, const std::string& label, bool required) {
     const auto trimmed = text::trim(value);
     if (!required && trimmed.empty()) return {};
-    static const auto pattern = [] {
-        std::wregex re;
-        re.imbue(text::unicodeLocale());
-        re.assign(L"[[:alpha:]]([[:alnum:] -]*[[:alnum:]])?");
-        return re;
-    }();
-    if (!std::regex_match(text::decode(trimmed), pattern))
+    // Проверяем форму имени регулярным выражением, распознавая буквы по Unicode-локали.
+    std::string shape;
+    for (wchar_t ch : text::decode(trimmed)) {
+        if (std::isalpha(ch, text::unicodeLocale())) shape += 'L';
+        else if (std::isdigit(ch, text::unicodeLocale())) shape += 'D';
+        else if (ch == L' ' || ch == L'-') shape += static_cast<char>(ch);
+        else shape += '?';
+    }
+    static const std::regex pattern("L([LD -]*[LD])?");
+    if (!std::regex_match(shape, pattern))
         throw std::invalid_argument(label + ": начните с буквы. Допустимы буквы, цифры, пробел и дефис внутри имени.");
     return trimmed;
 }
