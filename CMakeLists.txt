@@ -12,3 +12,9 @@ add_library(phonebook_core
     src/core/text.cpp
     src/core/validator.cpp)
 target_include_directories(phonebook_core PUBLIC src)
+
+add_library(phonebook_file src/storage/file_store.cpp)
+target_link_libraries(phonebook_file PUBLIC phonebook_core)
+
+add_executable(phonebook-console src/console/main.cpp src/console/menu.cpp)
+target_link_libraries(phonebook-console PRIVATE phonebook_file)
