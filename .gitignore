@@ -1,0 +1,5 @@
+/build*/
+/contacts.pb
+/contacts.pb.lock
+/contacts.pb.tmp
+/.DS_Store
