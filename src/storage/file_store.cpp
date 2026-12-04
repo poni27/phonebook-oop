@@ -1,5 +1,6 @@
 #include "file_store.hpp"
 #include "file_lock.hpp"
+#include "phone_kind.hpp"
 #include "core/validator.hpp"
 
 #include <algorithm>
@@ -18,22 +19,6 @@ struct Snapshot {
     ContactId lastId = 0;
     std::vector<Contact> contacts;
 };
-
-const char* kindToken(PhoneKind kind) {
-    switch (kind) {
-        case PhoneKind::Work: return "work";
-        case PhoneKind::Home: return "home";
-        case PhoneKind::Service: return "service";
-    }
-    throw std::invalid_argument("Неизвестный тип номера.");
-}
-
-PhoneKind readKind(const std::string& token) {
-    if (token == "work") return PhoneKind::Work;
-    if (token == "home") return PhoneKind::Home;
-    if (token == "service") return PhoneKind::Service;
-    throw std::invalid_argument("Неизвестный тип номера в файле.");
-}
 
 Contact readContact(std::istringstream& row) {
     Contact c{};
